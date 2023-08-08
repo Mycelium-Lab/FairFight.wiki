@@ -107,7 +107,7 @@ Run game
 npm run prod
 ```
 
-### GAME IS STARTED ON http://localhost:5000
+GAME IS STARTED ON http://localhost:5000
 
 ## Also for frontend development
 
