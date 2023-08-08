@@ -107,7 +107,8 @@ Run game
 npm run prod
 ```
 
-GAME IS STARTED ON http://localhost:5000
+GAME IS STARTED ON http://localhost:5000/?network=31337
+(network=31337 means local hardhat node)
 
 ## Also for frontend development
 
