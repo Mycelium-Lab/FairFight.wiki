@@ -107,6 +107,8 @@ Run game
 npm run prod
 ```
 
+## Import in your Metamask Wallet Private Key from local blockchain
+
 GAME IS STARTED ON http://localhost:5000/?network=31337
 (network=31337 means local hardhat node)
 
