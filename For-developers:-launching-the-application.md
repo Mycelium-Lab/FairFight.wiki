@@ -49,6 +49,9 @@ npx hardhat run scripts/FairFight/mintTestToken.js --network testnet
 ```
 npx hardhat run scripts/FairFight/NFT/deployTest.js --network testnet
 ```
+```
+npx hardhat run scripts/Lootbox/deployTest.js --network testnet
+```
 
 ## Launching database and cache server
 Create database in PostgreSQL and fill it with data from the file ```tables.sql``` in psql terminal.
