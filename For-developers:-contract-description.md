@@ -104,16 +104,24 @@ function getFightPlayers(
 ) external view returns (address[] memory) 
 ```
 
-### Shop.sol
+### [Shop.sol](https://github.com/Mycelium-Lab/FairFight/blob/master/evm/contracts/NFT/FFShop.sol)
 
 #### Setters:
 
 ##### [buy()](https://github.com/Mycelium-Lab/FairFight/blob/58e6bafde02a4dfd9d9a0bf11cfaeb1323fdea47/evm/contracts/NFT/FFShop.sol#L67)
 ```
+event Buy(
+    address indexed buyer, 
+    IFFNFT indexed propertyType,
+    IERC20 indexed token, 
+    uint256 propertyID,
+    uint256 price
+);
 /*
     @notice Allows to buy NFT for a certain price and a certain token. each NFT is divided into a property IDs
     Which means, for example, character 1, character 2 or armor 3, armor 4, and so on.
 */
+///@dev Emits Buy() event
 function buy(IFFNFT propertyType, IERC20 token, uint256 propertyID) external checkWork
 ```
 
@@ -124,4 +132,33 @@ function buy(IFFNFT propertyType, IERC20 token, uint256 propertyID) external che
 ```
 ///@notice NFT => Token => PropertyID
 mapping (IFFNFT => mapping(IERC20 => uint256[])) public prices;
+```
+
+### [Lootbox.sol](https://github.com/Mycelium-Lab/FairFight/blob/master/evm/contracts/Lootbox/Lootbox.sol)
+
+#### Setters:
+
+##### [buy()](https://github.com/Mycelium-Lab/FairFight/blob/58e6bafde02a4dfd9d9a0bf11cfaeb1323fdea47/evm/contracts/Lootbox/Lootbox.sol#L92)
+
+```
+event Loot(address indexed looter, IFFNFT indexed nft, uint256 indexed propertyId);
+event Buy(address indexed looter, IERC20 indexed token, uint256 price);
+
+///@notice Allows to buy a lootbox for a certain price and certain token
+///@dev Emits events Buy() and Loot()
+function buy() external whenNotPaused
+```
+
+#### Getters:
+
+##### [price()](https://github.com/Mycelium-Lab/FairFight/blob/58e6bafde02a4dfd9d9a0bf11cfaeb1323fdea47/evm/contracts/Lootbox/Lootbox.sol#L28)
+
+```
+uint256 public price;
+```
+
+##### [paymentToken()](https://github.com/Mycelium-Lab/FairFight/blob/58e6bafde02a4dfd9d9a0bf11cfaeb1323fdea47/evm/contracts/Lootbox/Lootbox.sol#L31C25-L31C37)
+
+```
+IERC20 immutable paymentToken;
 ```
