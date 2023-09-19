@@ -103,3 +103,25 @@ function getFightPlayers(
     uint256 ID
 ) external view returns (address[] memory) 
 ```
+
+### Shop.sol
+
+#### Setters:
+
+##### [buy()](https://github.com/Mycelium-Lab/FairFight/blob/58e6bafde02a4dfd9d9a0bf11cfaeb1323fdea47/evm/contracts/NFT/FFShop.sol#L67)
+```
+/*
+    @notice Allows to buy NFT for a certain price and a certain token. each NFT is divided into a property IDs
+    Which means, for example, character 1, character 2 or armor 3, armor 4, and so on.
+*/
+function buy(IFFNFT propertyType, IERC20 token, uint256 propertyID) external checkWork
+```
+
+#### Getters:
+
+##### [prices()](https://github.com/Mycelium-Lab/FairFight/blob/58e6bafde02a4dfd9d9a0bf11cfaeb1323fdea47/evm/contracts/NFT/FFShop.sol#L28)
+
+```
+///@notice NFT => Token => PropertyID
+mapping (IFFNFT => mapping(IERC20 => uint256[])) public prices;
+```
