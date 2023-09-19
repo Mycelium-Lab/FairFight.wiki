@@ -62,3 +62,44 @@ event Withdraw(uint256 indexed ID, address indexed owner, IERC20 indexed token);
 /// @param ID - Id of the fight.
 function withdraw(uint256 ID) external nonReentrant
 ```
+
+#### Getters:
+
+##### [getPlayerFullFights()](https://github.com/Mycelium-Lab/FairFight/blob/58e6bafde02a4dfd9d9a0bf11cfaeb1323fdea47/evm/contracts/FairFight.sol#L217)
+```
+/// @notice Returns player's full fights.
+/// @param player - Player whom fights to get.
+/// @param amount - Amount of fights to return.
+/// @return playerFights - Array of fights.
+function getPlayerFullFights(
+    address player,
+    uint256 amount
+) external view returns (Fight[] memory)
+```
+
+##### [getChunkFights()](https://github.com/Mycelium-Lab/FairFight/blob/58e6bafde02a4dfd9d9a0bf11cfaeb1323fdea47/evm/contracts/FairFight.sol#L240C22-L240C22)
+```
+/// @notice Returns chunk of fights.
+/** 
+    @dev For example if _fightsAmount = 30 and chunk index = 0 we will return chunk of battles with ids [29...20];
+    if _fightsAmount = 30 and chunk index = 10 we will return chunk of battles with ids [19...10];
+    if _fightsAmount = 30 and chunk index = 20 we will return chunk of battles with ids [9...0].
+**/
+/// @param index - Index of chunk in array.
+/// @param amount - Amount of fights to return in one chunk.
+/// @return chunk - Chunk of Fights.
+function getChunkFights(
+    uint256 index,
+    uint256 amount
+) external view returns (Fight[] memory)
+```
+
+##### [getFightPlayers()](https://github.com/Mycelium-Lab/FairFight/blob/58e6bafde02a4dfd9d9a0bf11cfaeb1323fdea47/evm/contracts/FairFight.sol#L259)
+```
+/// @notice Returns fight players.
+/// @param ID - Id of the fight.
+/// @return fightPlayers - Addresses of players of the fight.
+function getFightPlayers(
+    uint256 ID
+) external view returns (address[] memory) 
+```
